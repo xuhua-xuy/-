@@ -1,0 +1,6 @@
+work/
+*.log
+*.tmp
+~$*.xlsx
+cnipa_human_state.json
+cnipa_screens/
