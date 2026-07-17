@@ -1,0 +1,4 @@
+interface:
+  display_name: "CNIPA Agency Scraper"
+  short_description: "Scrape CNIPA patent agency and agent card data into Excel."
+  default_prompt: "抓取国家知识产权公共服务平台的专利代理机构信息和人员名片，并导出 Excel。"
