@@ -69,6 +69,12 @@ Custom field request:
 
 The CNIPA site may reject ordinary HTTP clients with a 412 challenge. This skill uses a real Chrome window and human-like browser actions.
 
+Install dependencies:
+
+```cmd
+npm install
+```
+
 Start Chrome with remote debugging:
 
 ```cmd
@@ -76,6 +82,86 @@ scripts\start_chrome_for_cnipa.cmd
 ```
 
 Keep the Chrome window open, then run the scraper from a workspace copy of the scripts.
+
+## Parameterized CLI
+
+Use the new CLI script for repeatable runs:
+
+```cmd
+node scripts\cnipa_cli_scraper.js --input examples\agencies.txt --fields config\fields.detail.json --output outputs\cnipa-results.xlsx
+```
+
+Or pass keywords directly:
+
+```cmd
+node scripts\cnipa_cli_scraper.js --targets 清亦华 --output outputs\qingyihua.xlsx
+```
+
+Useful options:
+
+| Option | Purpose |
+|---|---|
+| `--input` | Text file with one agency keyword per line. |
+| `--targets` | Comma-separated agency keywords. |
+| `--fields` | JSON column configuration file. |
+| `--output` | Excel output path. |
+| `--failureOutput` | Excel failure report path. |
+| `--state` | Resume state JSON path. |
+| `--endpoint` | Chrome remote debugging endpoint. Defaults to `http://127.0.0.1:9222`. |
+| `--force` | Re-query targets even if state says they are done. |
+
+## Input Template
+
+Example input file:
+
+```text
+# examples/agencies.txt
+清亦华
+```
+
+Blank lines and comment lines beginning with `#` are ignored.
+
+## Field Configuration
+
+The default detailed field config is:
+
+```text
+config/fields.detail.json
+```
+
+For a smaller export, use:
+
+```text
+config/fields.summary.json
+```
+
+You can create a custom JSON file:
+
+```json
+{
+  "columns": ["名称", "机构代码", "联系电话", "通讯地址", "姓名", "执业备案号"]
+}
+```
+
+Then run:
+
+```cmd
+node scripts\cnipa_cli_scraper.js --targets 清亦华 --fields config\my-fields.json --output outputs\custom.xlsx
+```
+
+## Failure Report
+
+When an agency cannot be queried or parsed, the CLI records:
+
+- 查询关键词
+- 失败原因
+- 采集时间
+
+By default, failures are written next to the main output as:
+
+```text
+*-failures.xlsx
+```
 
 ## Demo Operation Record
 
@@ -161,8 +247,11 @@ Main scripts can write project output files to a workspace `outputs/` folder.
 
 ## Scripts
 
+- `scripts/cnipa_cli_scraper.js`  
+  Parameterized CLI scraper. Recommended for normal use.
+
 - `scripts/cnipa_human_scraper.js`  
-  Main human-like scraper for agency list and agent cards.
+  Original human-like scraper for agency list and agent cards.
 
 - `scripts/cnipa_detail_profile_test.js`  
   Single-agency detail profile test script.
@@ -189,3 +278,4 @@ The skill can collect the requested agency detail dimensions and agent card fiel
 - If a workbook is locked, write a corrected output file with a new filename.
 - For corrected agency names, remove old rows from state and re-run only the corrected names.
 - Prefer one row per agent, repeating agency fields on each row.
+- Use the tool only for public information and avoid high-frequency bulk requests. Respect the target site's terms and stability.

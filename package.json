@@ -1,0 +1,14 @@
+{
+  "name": "cnipa-agency-scraper-skill",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Codex skill scripts for CNIPA patent agency profile and agent card scraping.",
+  "scripts": {
+    "check": "node --check scripts/cnipa_cli_scraper.js && node --check scripts/cnipa_detail_profile_test.js && node --check scripts/capture_qingyihua_demo.js",
+    "demo": "node scripts/capture_qingyihua_demo.js"
+  },
+  "dependencies": {
+    "playwright": "^1.45.0",
+    "xlsx": "^0.18.5"
+  }
+}

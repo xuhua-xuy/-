@@ -7,6 +7,8 @@ description: Scrape Chinese CNIPA/国家知识产权公共服务平台 patent ag
 
 Use this skill for CNIPA patent agency public information scraping. Prefer the bundled scripts over rewriting automation code.
 
+Prefer `scripts/cnipa_cli_scraper.js` for new runs. It supports `--input`, `--targets`, `--fields`, `--output`, `--failureOutput`, `--state`, `--endpoint`, and `--force`.
+
 ## Core Workflow
 
 1. Create or update a workspace copy of the scripts from `scripts/`.
@@ -97,3 +99,13 @@ After a run, inspect:
 - whether corrected old names still appear
 
 Always mention unresolved rows and whether they were "查询无结果" or "机构有信息但人员名片未识别".
+
+## CLI Pattern
+
+Use:
+
+```cmd
+node scripts\cnipa_cli_scraper.js --input examples\agencies.txt --fields config\fields.detail.json --output outputs\cnipa-results.xlsx
+```
+
+Use `--targets 清亦华` for a one-off query. Use `--force` when re-querying corrected names. Save failures with the default `*-failures.xlsx` output or an explicit `--failureOutput`.
